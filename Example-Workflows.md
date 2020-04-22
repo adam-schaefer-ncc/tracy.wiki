@@ -12,7 +12,8 @@ With the browser set up with the tracy extension, map out the application as you
 * `GEN-PLAIN` - Directly inserts a unique string. Example: `varqapgxdd`
 * `zzPLAINzz` - Directly inserts a unique string that can be modified similar to `zzXSSzz`.
 
-For example, when signing up for an account use the `\"'<nwuifgipzp>` payload as the first and last name. If you notice there is no input validation on the client side, try the `\"'<ewvwcimcdt>` field to generate a payload.
+For example, when signing up for an account use the `zzXSSzz` payload as the first and last name. If you notice there is no input validation on the client side, try the `GEN-XSS` field to generate a payload.
+
 
 ## Examples using Google Gruyère
 
