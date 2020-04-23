@@ -45,10 +45,10 @@ Here is an example of what the Tracy UI looks like after inserting a few Tracer 
 
 ### Severity Levels 
 Tracer Payloads are assigned a Severity level on a scale of 0-3. **TO DO**
-* 0 - No detected XSS risk
-* 1 - User input within a tag's value. Worth investigation, but likely not an issue.
-* 2 - User input was rendered in the value of an `on`-handler inline attribute of an HTML element, such as `onclick` or `onload`. An example of this might look like the following: `<body onload="alert('loaded\\\"'<rltizfdonk>")></body>`. 
-* 3 - Tracer payload rendered in the DOM in a vulnerable context, such as an attribute or node name. No user-input should ever be rendered as a attribute name or node name. These will likely look like the following (based on how the browser interprets the broken HTML, they will likely look a little different, but the basic idea is the same: polyglot escaped something and rendered in a location it shouldn't be):
+* 0 - Unexploitable - No detected XSS risk
+* 1 - Suspicious - User input within a tag's value. Worth investigation, but likely not an issue.
+* 2 - Probable - User input was rendered in the value of an `on`-handler inline attribute of an HTML element, such as `onclick` or `onload`. An example of this might look like the following: `<body onload="alert('loaded\\\"'<rltizfdonk>")></body>`. 
+* 3 - Exploitable - Tracer payload rendered in the DOM in a vulnerable context, such as an attribute or node name. No user-input should ever be rendered as a attribute name or node name. These will likely look like the following (based on how the browser interprets the broken HTML, they will likely look a little different, but the basic idea is the same: polyglot escaped something and rendered in a location it shouldn't be):
   * `<\"'<rltizfdonk></rltizfdonk>`
   * `<img src='something\&quot;' < rltizfdonk=">"></img>`
 
