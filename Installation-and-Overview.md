@@ -18,6 +18,7 @@ By clicking on the Tracy Extension icon in your browser, a tab will open contain
 In the bottom left, you can see each location that Tracer Payload has appeared in the web application -- whether it has been reflected directly or inserted into the DOM. By clicking on an observed output, you can see how your Tracer Payload is inserted into the HTML of the site. 
 
 Here is an example of what the Tracy UI looks like after inserting a few Tracer String Payloads into Google Gruyere:
+
 ![Tracy UI with Data](https://i.imgur.com/lgLhRa6.png)
 
 
@@ -28,3 +29,9 @@ By clicking on the cog in the bottom left of the Tracy UI, you can access the se
 2. When picking a tracer payload, if you use the "[[ID]]" identifier, Tracy will automatically convert this identifier to a random unique character string that it will remember. You can create tracer payloads without the "[[ID]]", but I can't imagine them being very useful.
 3. Tracer payloads that start with the word "GEN" will be payloads that are generated on-the-fly into the page. This means they will be created before any JavaScript validation occurs on the page. If you want a payload that is generated after JavaScript validation (for example, right before the form is submitted or right before a fetch request goes out), simply create a payload that doesn't start with "GEN".
 
+
+You can also import Tracer Payloads This setting allows you to tell Tracy you want it to watch for an arbitrary tracer payload of your choosing. This can be helpful in a number of cases:
+
+1. A sensitive value is rendered in the DOM (such as an API key) and you want Tracy to watch and alert whenever it is rendered again.
+2. Another teammate is also using Tracy and you want to instruct your version of Tracy to watch for payloads they have inserted. This may assist you in finding data sources that lead to injection sinks across tenant boundaries, such as data leaks between different user tenants or XSS that bleeds into other types of user accounts (such as a low privilege user and an customer service agent portal).
+3. Changing the value of a user-controlled input is too difficult and you'd like to watch that input as is.
