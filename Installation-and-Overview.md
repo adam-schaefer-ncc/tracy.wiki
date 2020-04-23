@@ -12,7 +12,9 @@ Tracy will highlight the following `<input>` element types with the Tracy Owl Lo
 * text
 * url
 
-`<textarea>` elements are also highlighted. Note that certain types of input element types will not be highlighted, such as  "tel" , "password", or "number" because those forms fields are usually not good sources of arbitrary injection points when submitting requests with forms. If there are cases where you'd like to use a tracer string in one of these types of fields, you can manually type the payload into the field and it will be replaced as normal. The highlighting is more of a suggested injection spot. By clicking on the logo, you will have the option to insert any configured tracer payloads. Here's an example of what that looks like in the Google Gruyere Profile page:
+`<textarea>` elements are also highlighted. Note that certain types of input element types will not be highlighted, such as  "tel" , "password", or "number" because those forms fields are usually not good sources of arbitrary injection points when submitting requests with forms. If there are cases where you'd like to use a tracer string in one of these types of fields, you can manually type the payload into the field and it will be replaced as normal. The highlighting is more of a suggested injection spot. 
+
+By clicking on the logo, you will have the option to insert any configured tracer payloads. Here's an example of what that looks like in the Google Gruyere Profile page:
 
 ![Tracy UI in Google Gruyere](https://i.imgur.com/cafv0DR.png)
 
