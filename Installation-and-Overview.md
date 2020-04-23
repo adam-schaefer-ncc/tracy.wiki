@@ -26,7 +26,7 @@ Here is an example of what the Tracy UI looks like after inserting a few Tracer 
 By clicking on the cog in the bottom left of the Tracy UI, you can access the settings menu. Tracy comes with four default string payloads, but you can add new custom payloads. When creating tracer strings and payloads, there are a couple of things to know:
 
 1. A tracer string simply maps to a tracer payload. When you select a tracer string from the Tracy dropdown, the tracer payload is what shows up in the input field. The tracer payload is also what Tracy remembers for future web application sinks.
-2. When picking a tracer payload, if you use the "[[ID]]" identifier, Tracy will automatically convert this identifier to a random unique character string that it will remember. You can create tracer payloads without the "[[ID]]", but I can't imagine them being very useful.
+2. When picking a tracer payload, if you use the `"[[ID]]"` identifier, Tracy will automatically convert this identifier to a random unique character string that it will remember. You can create tracer payloads without the `"[[ID]]"`, but I can't imagine them being very useful.
 3. Tracer payloads that start with the word "GEN" will be payloads that are generated on-the-fly into the page. This means they will be created before any JavaScript validation occurs on the page. If you want a payload that is generated after JavaScript validation (for example, right before the form is submitted or right before a fetch request goes out), simply create a payload that doesn't start with "GEN".
 
 
