@@ -30,6 +30,13 @@ Here is an example of what the Tracy UI looks like after inserting a few Tracer 
 
 ![Tracy UI with Data](https://i.imgur.com/lgLhRa6.png)
 
+### Severity Levels 
+Tracer Payloads are assigned a Severity level on a scale of 0-3. **TO DO**
+* 0 - No detected XSS risk
+* 1 - User input within a tag's value
+* 2 - Not sure
+* 3 - Tracer Payload made it into a vulnerable context, such as an attribute name.
+
 
 ## Tracy Settings
 By clicking on the cog in the bottom left of the Tracy UI, you can access the settings menu. Tracy comes with four default string payloads, but you can add new custom payloads. When creating tracer strings and payloads, there are a couple of things to know:
