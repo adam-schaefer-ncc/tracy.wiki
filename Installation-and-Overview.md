@@ -22,8 +22,8 @@ By clicking on the logo, you will have the option to insert any configured trace
 ### Default Tracer Strings
 * `zzXSSzz` - When Tracy sees this tracer string, it will insert the literal string `zzXSSzz` in the text field. Before the form goes out, it will be replaced with a unique XSS polyglot. This can be used to bypass client side validatation without having to intercept and modify the HTTP request with a proxy. This string can also be modified within the web application to fit various format restrictions (e.g. zzXSSzz@test.com, http://zzXSSzz.com, zzXSSzz.png). The resulting Tracer Payload will be identical to one generated with a `GEN-XSS` payload. 
 * `GEN-XSS` - Directly inserts an XSS polyglot with a unique tracer payload. Example: `\"'<rltizfdonk>`
-* `GEN-PLAIN` - Directly inserts a tracer payload. Example: `varqapgxdd`
-* `zzPLAINzz` - Directly inserts a tracer string that can be modified similar to `zzXSSzz`.
+* `GEN-PLAIN` - Directly inserts a tracer payload (no XSS polyglot characters). Example: `varqapgxdd`
+* `zzPLAINzz` - Directly inserts a tracer string that can be modified similar to `zzXSSzz`, but without XSS polyglot characters.
 
 Tracer strings that begin with the string "gen", will be generated on-the-fly. This means that when a user clicks `GEN-XSS` or `GEN-PLAIN` from the dropdown menu, the corresponding payload will be generated and put into the input field right away. This is different from `zzXSSzz` and `zzPLAINzz`. When using these tracer strings, the literal string `zzXSSzz` and `zzPLAINzz` will be inserted into the input field and will be replaced after the user submits the form.
 
