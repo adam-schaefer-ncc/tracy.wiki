@@ -49,8 +49,8 @@ Tracer Payloads are assigned a Severity level on a scale of 0-3. **TO DO**
 * 1 - User input within a tag's value. Worth investigation, but likely not an issue.
 * 2 - User input was rendered in the value of an `on`-handler inline attribute of an HTML element, such as `onclick` or `onload`. An example of this might look like the following: `<body onload="alert('loaded\\\"'<rltizfdonk>")></body>`. 
 * 3 - Tracer payload rendered in the DOM in a vulnerable context, such as an attribute or node name. No user-input should ever be rendered as a attribute name or node name. These will likely look like the following (based on how the browser interprets the broken HTML, they will likely look a little different, but the basic idea is the same: polyglot escaped something and rendered in a location it shouldn't be):
-* `<\"'<rltizfdonk></rltizfdonk>`
-* `<img src='something\&quot;' < rltizfdonk=">"></img>`
+  * `<\"'<rltizfdonk></rltizfdonk>`
+  * `<img src='something\&quot;' < rltizfdonk=">"></img>`
 
 ## Tracy Settings
 By clicking on the cog in the bottom left of the Tracy UI, you can access the settings menu. Tracy comes with four default string payloads, but you can add new custom payloads. When creating tracer strings and payloads, there are a couple of things to know:
