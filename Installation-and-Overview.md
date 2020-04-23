@@ -1,5 +1,4 @@
 ## Extension Setup
-
 Install the Tracy browser extension with Firefox or Chrome using one of the following links:
 * [Firefox](https://addons.mozilla.org/en-US/firefox/addon/tracyplugin/)
 * [Chrome](https://chrome.google.com/webstore/detail/tracy/lcgbimfijafcjjijgjoodgpblgmkckhn)
@@ -7,8 +6,25 @@ Install the Tracy browser extension with Firefox or Chrome using one of the foll
 ## If you want to run Tracy from an earlier release or a specific commit
 Load the extension using the add-on [developer options](https://developer.chrome.com/extensions/getstarted). In order to get the UI working, you will need to build it with `npm run build` from the root directory of the project. Once that is done, you should be able to sideload the extension using the browser development options. When loading an unpacked extension, load the `plugin/manifest.json` file from the commit version you are trying to run tracy from.
 
-## Tracy UI in the Web Application
+## Tracy in the Web Application
 Tracy will highlight input fields with the Tracy Owl Logo. Note that certain types of form fields will not be highlighted, such as those marked "telephone" or "number". By clicking on the logo, you will have the option to insert any saved Tracy Payloads. Here's an example of what that looks like in the Google Gruyere Profile page:
 
 ![Tracy UI in Google Gruyere](https://i.imgur.com/cafv0DR.png)
+
+
+## Tracy Extension UI
+By clicking on the Tracy Extension icon in your browser, a tab will open containing the Tracy UI. In the top left, you can see each Tracer String Payload as well as the Severity and Method URL used to submit the string. By clicking on a payload, you can see the HTTP Request sent to submit the payload, as well as a screenshot showing where the payload was submitted in the web application. Note: if you are a tracking a string that wasn't submitted by a form input, such as a string submitted through a URL parameter or by uploading a list of Tracer Payloads in the Settings menu, you may not see a screenshot. 
+
+In the bottom left, you can see each location that Tracer Payload has appeared in the web application -- whether it has been reflected directly or inserted into the DOM. By clicking on an observed output, you can see how your Tracer Payload is inserted into the HTML of the site. 
+
+Here is an example of what the Tracy UI looks like after inserting a few Tracer String Payloads into Google Gruyere:
+![Tracy UI with Data](https://i.imgur.com/lgLhRa6.png)
+
+
+## Tracy Settings
+By clicking on the cog in the bottom left of the Tracy UI, you can access the settings menu. Tracy comes with four default string payloads, but you can add new custom payloads. When creating tracer strings and payloads, there are a couple of things to know:
+
+1. A tracer string simply maps to a tracer payload. When you select a tracer string from the Tracy dropdown, the tracer payload is what shows up in the input field. The tracer payload is also what Tracy remembers for future web application sinks.
+2. When picking a tracer payload, if you use the "[[ID]]" identifier, Tracy will automatically convert this identifier to a random unique character string that it will remember. You can create tracer payloads without the "[[ID]]", but I can't imagine them being very useful.
+3. Tracer payloads that start with the word "GEN" will be payloads that are generated on-the-fly into the page. This means they will be created before any JavaScript validation occurs on the page. If you want a payload that is generated after JavaScript validation (for example, right before the form is submitted or right before a fetch request goes out), simply create a payload that doesn't start with "GEN".
 
