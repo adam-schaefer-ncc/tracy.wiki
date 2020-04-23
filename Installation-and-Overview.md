@@ -7,12 +7,12 @@ Install the Tracy browser extension with Firefox or Chrome using one of the foll
 Load the extension using the add-on [developer options](https://developer.chrome.com/extensions/getstarted). In order to get the UI working, you will need to build it with `npm run build` from the root directory of the project. Once that is done, you should be able to sideload the extension using the browser development options. When loading an unpacked extension, load the `manifest.json` file from the `build` directory.
 
 ## Tracy in the Web Application
-Tracy will highlight the following input field types with the Tracy Owl Logo:
+Tracy will highlight the following `<input>` element types with the Tracy Owl Logo:
 * strings
 * text
 * url
 
-Textarea elements are also highlighted. Note that certain types of input field types will not be highlighted, such as  "tel" or "number" because those forms fields are usually not good sources of arbitrary injection points when submitting requests with forms. By clicking on the logo, you will have the option to insert any configured tracer payloads. Here's an example of what that looks like in the Google Gruyere Profile page:
+`<textarea>` elements are also highlighted. Note that certain types of input element types will not be highlighted, such as  "tel" or "number" because those forms fields are usually not good sources of arbitrary injection points when submitting requests with forms. By clicking on the logo, you will have the option to insert any configured tracer payloads. Here's an example of what that looks like in the Google Gruyere Profile page:
 
 ![Tracy UI in Google Gruyere](https://i.imgur.com/cafv0DR.png)
 
