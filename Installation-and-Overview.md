@@ -18,12 +18,16 @@ Textarea elements are also highlighted. Note that certain types of input field t
 
 
 ### Default Tracer Payloads
-* `zzXSSzz` - When Tracy sees this string, it will be automatically replaced with a unique XSS polyglot before the fetch request goes out. This can be used to bypass client side validate without having to intercept and modify the HTTP request with a proxy. This string can also be modified within the web application to fit various format restrictions (e.g. zzXSSzz@test.com, http://zzXSSzz.com, zzXSSzz.png). The resulting Tracer Payload will be identical to a `GEN-XSS` payload. 
-* `GEN-XSS` - Directly inserts an XSS polyglot with a unique tracer string. Example: `\"'<rltizfdonk>`
-* `GEN-PLAIN` - Directly inserts a tracer string. Example: `varqapgxdd`
+* `zzXSSzz` - When Tracy sees this tracer string, it will insert the literal string `zzXSSzz` in the text field. Before the form goes out, it will be replaced with a unique XSS polyglot. This can be used to bypass client side validatation without having to intercept and modify the HTTP request with a proxy. This string can also be modified within the web application to fit various format restrictions (e.g. zzXSSzz@test.com, http://zzXSSzz.com, zzXSSzz.png). The resulting Tracer Payload will be identical to one generated with a `GEN-XSS` payload. 
+* `GEN-XSS` - Directly inserts an XSS polyglot with a unique tracer payload. Example: `\"'<rltizfdonk>`
+* `GEN-PLAIN` - Directly inserts a tracer payload. Example: `varqapgxdd`
 * `zzPLAINzz` - Directly inserts a tracer string that can be modified similar to `zzXSSzz`.
 
-For example, when signing up for an account use the `zzXSSzz` payload as the first and last name. If you notice there is no input validation on the client side, try the `GEN-XSS` field to generate a payload. If you want to track where your input is ending up in the application without trying to break out of anything, you can use `GEN-PLAIN` or `zzPLAINzz` if you need to bypass client side validation. 
+Tracer strings that begin with the string "gen", will be generated on-the-fly. This means what when a user clicks `GEN-XSS` or `GEN-PLAIN` from the dropdown menu, the corresponding payload will be generated and put into the input field right away. This is different from `zzXSSzz` and `zzPLAINzz`. When using these tracer strings, the literal string `zzXSSzz` and `zzPLAINzz` will be inserted into the input field and will be replaced after the user submits the form.
+
+As an example, consider signing up for an account using the `zzXSSzz` payload as the first and last name. After the submit button is clicked, before the form goes out, the strings `zzXSSzz` will get swapped for their corresponding tracer payloads. Since the swapping happens right before the form goes out, these tracer strings can be really handy if there is client-side JavaScript preventing common XSS characters from being used in a form field. These payloads are also cool because Tracy modifies the behavior of `innerHTML`, `fetch`, `XMLHTTPRequest`, and other types of sources of input from a web application to look for these tracer strings. If one of these tracer strings is found in a call to `fetch`, for example, the value will be swapped for its respective payload before the actual fetch request is made. This payloads are great for capturing the origins of user-controlled input in JavaScript-heavy application or those that do not make large use of traditional forms.
+
+If you notice there is no input validation on the client side, try the `GEN-XSS` field to generate a payload on-the-fly. If you want to track where your input is ending up in the application without trying to break out of anything, you can use `GEN-PLAIN` or `zzPLAINzz` if you need to bypass client side validation. 
 
 
 ## Tracy Extension UI
