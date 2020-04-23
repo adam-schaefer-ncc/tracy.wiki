@@ -19,7 +19,7 @@ By clicking on the logo, you will have the option to insert any configured trace
 ![Tracy UI in Google Gruyere](https://i.imgur.com/cafv0DR.png)
 
 
-### Default Tracer Payloads
+### Default Tracer Strings
 * `zzXSSzz` - When Tracy sees this tracer string, it will insert the literal string `zzXSSzz` in the text field. Before the form goes out, it will be replaced with a unique XSS polyglot. This can be used to bypass client side validatation without having to intercept and modify the HTTP request with a proxy. This string can also be modified within the web application to fit various format restrictions (e.g. zzXSSzz@test.com, http://zzXSSzz.com, zzXSSzz.png). The resulting Tracer Payload will be identical to one generated with a `GEN-XSS` payload. 
 * `GEN-XSS` - Directly inserts an XSS polyglot with a unique tracer payload. Example: `\"'<rltizfdonk>`
 * `GEN-PLAIN` - Directly inserts a tracer payload. Example: `varqapgxdd`
