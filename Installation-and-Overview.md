@@ -12,6 +12,15 @@ Tracy will highlight input fields with the Tracy Owl Logo. Note that certain typ
 ![Tracy UI in Google Gruyere](https://i.imgur.com/cafv0DR.png)
 
 
+### Default Tracer Payloads
+* `zzXSSzz` - When Tracy sees this string, it will be automatically replaced with a unique XSS polyglot before the fetch request goes out. This can be used to bypass client side validate without having to intercept and modify the HTTP request with a proxy. This string can also be modified within the web application to fit various format restrictions (e.g. zzXSSzz@test.com, http://zzXSSzz.com, zzXSSzz.png). The resulting Tracer Payload will be identical to a `GEN-XSS` payload. 
+* `GEN-XSS` - Directly inserts an XSS polyglot with a unique tracer string. Example: `\"'<rltizfdonk>`
+* `GEN-PLAIN` - Directly inserts a tracer string. Example: `varqapgxdd`
+* `zzPLAINzz` - Directly inserts a tracer string that can be modified similar to `zzXSSzz`.
+
+For example, when signing up for an account use the `zzXSSzz` payload as the first and last name. If you notice there is no input validation on the client side, try the `GEN-XSS` field to generate a payload. If you want to track where your input is ending up in the application without trying to break out of anything, you can use `GEN-PLAIN` or `zzPLAINzz` if you need to bypass client side validation. 
+
+
 ## Tracy Extension UI
 By clicking on the Tracy Extension icon in your browser, a tab will open containing the Tracy UI. In the top left, you can see each Tracer String Payload as well as the Severity and Method URL used to submit the string. By clicking on a payload, you can see the HTTP Request sent to submit the payload, as well as a screenshot showing where the payload was submitted in the web application. Note: if you are a tracking a string that wasn't submitted by a form input, such as a string submitted through a URL parameter or by uploading a list of Tracer Payloads in the Settings menu, you may not see a screenshot. 
 
