@@ -35,9 +35,9 @@ If you notice there is no input validation on the client side, try the `GEN-XSS`
 
 
 ## Tracy Extension UI
-By clicking on the Tracy Extension icon in your browser, a tab will open containing the Tracy UI. In the top left, you can see each Tracer String Payload as well as the Severity and Method URL used to submit the string. By clicking on a payload, you can see the HTTP Request sent to submit the payload, as well as a screenshot showing where the payload was submitted in the web application. Note: if you are a tracking a string that wasn't submitted by a form input, such as a string submitted through a URL parameter or by uploading a list of Tracer Payloads in the Settings menu, you may not see a screenshot. 
+By clicking on the Tracy extension icon in your browser, a tab will open containing the Tracy UI. In the top left, you can see each tracer string and payload as well as the severity, method, URL used to submit the string. By clicking on a payload, you can see the HTTP Request sent to submit the payload, as well as a screenshot showing where the payload was submitted in the web application. Note: if you are a tracking a string that wasn't submitted by a form input, such as a string submitted through a URL parameter or by uploading a list of tracer payloads in the Settings menu, you may not see a screenshot. 
 
-In the bottom left, you can see each location that Tracer Payload has appeared in the web application -- whether it has been reflected directly or inserted into the DOM. By clicking on an observed output, you can see how your Tracer Payload is inserted into the HTML of the site. 
+In the bottom left, you can see each location that a tracer payload has appeared in the web application -- whether it has been reflected directly or inserted into the DOM. By clicking on an observed output, you can see how your tracer payload is inserted into the HTML of the site. 
 
 Here is an example of what the Tracy UI looks like after inserting a few Tracer String Payloads into Google Gruyere:
 
@@ -46,10 +46,11 @@ Here is an example of what the Tracy UI looks like after inserting a few Tracer 
 ### Severity Levels 
 Tracer Payloads are assigned a Severity level on a scale of 0-3. **TO DO**
 * 0 - No detected XSS risk
-* 1 - User input within a tag's value
-* 2 - Not sure
-* 3 - Tracer Payload made it into a vulnerable context, such as an attribute name.
-
+* 1 - User input within a tag's value. Worth investigation, but likely not an issue.
+* 2 - User input was rendered in the value of an `on`-handler inline attribute of an HTML element, such as `onclick` or `onload`. An example of this might look like the following: `<body onload="alert('loaded\\\"'<rltizfdonk>")></body>`. 
+* 3 - Tracer payload rendered in the DOM in a vulnerable context, such as an attribute or node name. No user-input should ever be rendered as a attribute name or node name. These will likely look like the following (based on how the browser interprets the broken HTML, they will likely look a little different, but the basic idea is the same: polyglot escaped something and rendered in a location it shouldn't be):
+* `<\"'<rltizfdonk></rltizfdonk>`
+* `<img src='something\&quot;' < rltizfdonk=">"></img>`
 
 ## Tracy Settings
 By clicking on the cog in the bottom left of the Tracy UI, you can access the settings menu. Tracy comes with four default string payloads, but you can add new custom payloads. When creating tracer strings and payloads, there are a couple of things to know:
